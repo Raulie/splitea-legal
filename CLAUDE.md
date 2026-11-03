@@ -117,6 +117,7 @@ Facts verified on 2026-10-08 that are easy to get wrong (re-check before relying
 - After in-app deletion, splitea-api still keeps scan rows, the `users(sub, full_name)` row and entitlement rows. The policy's deletion section lists this gap.
 - The Apple token revoke is never called.
 - Anyone with a share link can fetch its snapshot, participants' phones and the receipt photo included. Everyone connected to a live share sees the others' account IDs.
+- No Cloudflare Access sits in front of the admin console (checked 2026-11-02): `admin.splitea.app` and `admin.dev.splitea.app` answer without it, and splitea-api's `/admin/*` routes need only `X-Admin-Key`. The policy says the admin tools are protected by Raúl's Cloudflare login and a secret admin key.
 
 Open assumptions in the current text: the Gemini API is on the paid tier, Cloudflare keeps logs 7 days and D1 backups 30 days. Rewrite the "Some things aren't removed automatically yet" paragraph when the deletion fixes ship.
 
